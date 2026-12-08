@@ -1,0 +1,29 @@
+[project]
+name = "pagerduty-mcp"
+version = "0.1.0"
+description = "MCP server exposing PagerDuty on-call and incident tools to LLM agents"
+requires-python = ">=3.12"
+dependencies = [
+    "httpx>=0.29.0",
+    "mcp>=2,<3",
+]
+
+[project.scripts]
+pagerduty-mcp = "pagerduty_mcp:main"
+
+[build-system]
+requires = ["uv_build>=0.12.23,<0.13.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "anthropic>=2.18.0",
+    "pytest>=9.2.0",
+    "pytest-asyncio>=1.5.0",
+    "respx>=0.23.1",
+]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
